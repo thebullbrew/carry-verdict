@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Carry Verdict — Seller Financing Judge</title>
+<meta name="description" content="Should you carry the paper or take the cash? Seller-financing math priced honestly: payments, balloon, taxes, and default risk vs. selling clean and investing the proceeds.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#110D18">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<style>
+:root{
+  --bg:#110D18; --surface:#1B1426; --surface2:#241A36; --text:#F1EBF5;
+  --muted:#B9AEC9; --accent:#C5A059; --accent2:#6B4A7A; --accent2b:#8A639E;
+  --line:#3A2C52; --good:#9BC49B; --bad:#E08A8A; --warn:#E3C878;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.55;padding:0 0 60px}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 20% 0%,rgba(107,74,122,.28),transparent 55%),radial-gradient(ellipse at 85% 100%,rgba(197,160,89,.10),transparent 50%);pointer-events:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px;position:relative}
+header{padding:44px 0 8px;text-align:center}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:.68rem;color:var(--accent);font-family:Verdana,sans-serif}
+h1{font-size:clamp(2.1rem,5.4vw,3.4rem);font-weight:400;letter-spacing:.01em;margin:10px 0 6px}
+h1 em{color:var(--accent)}
+.tagline{font-style:italic;color:var(--muted);max-width:640px;margin:0 auto;font-size:1.02rem}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin:26px auto;max-width:520px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(197,160,89,.12)}
+.card h2{font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-family:Verdana,sans-serif;font-weight:600;margin-bottom:14px}
+.card h2 .orn{color:var(--accent2b)}
+.field{margin-bottom:13px}
+.field label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--muted);margin-bottom:4px}
+.field label output{color:var(--text);font-weight:bold}
+input[type=number],input[type=text],select{width:100%;background:#0D0916;border:1px solid var(--line);color:var(--text);padding:9px 11px;border-radius:6px;font-family:Georgia,serif;font-size:1rem}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input:focus,select:focus{outline:1px solid var(--accent)}
+.hint{font-size:.76rem;color:var(--muted);font-style:italic;margin-top:2px}
+.verdict-card{grid-column:1/-1;text-align:center;background:linear-gradient(160deg,var(--surface2),var(--surface));padding:30px 22px}
+.seal{display:inline-block;border:2px solid var(--accent);color:var(--accent);border-radius:50%;width:148px;height:148px;line-height:1.15;padding-top:44px;font-size:1.02rem;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 0 5px rgba(197,160,89,.12),0 14px 30px rgba(0,0,0,.5);margin-bottom:14px;background:radial-gradient(circle at 50% 38%,rgba(107,74,122,.35),transparent 70%)}
+.seal small{display:block;font-size:.6rem;letter-spacing:.22em;margin-top:5px;color:var(--muted)}
+.verdict-quote{font-style:italic;font-size:1.18rem;max-width:720px;margin:6px auto 4px}
+.big-gap{font-size:clamp(1.9rem,4.6vw,2.9rem);color:var(--accent);margin:8px 0 2px}
+.big-gap small{font-size:.95rem;color:var(--muted);display:block;letter-spacing:.06em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.stat{background:#0D0916;border:1px solid var(--line);border-radius:8px;padding:12px 10px}
+.stat b{display:block;font-size:1.22rem;color:var(--text);font-weight:400}
+.stat span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-family:Verdana,sans-serif}
+.bar-wrap{margin:18px 0 4px;text-align:left}
+.bar-label{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:5px}
+.bar{display:flex;height:26px;border-radius:5px;overflow:hidden;border:1px solid var(--line)}
+.bar .cash{background:linear-gradient(90deg,#5A4326,var(--accent));}
+.bar .carry{background:linear-gradient(90deg,var(--accent2),var(--accent2b));}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--accent);font-family:Verdana,sans-serif;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+tr.hl td{background:rgba(197,160,89,.10);color:var(--accent);font-weight:bold}
+.ledger td:last-child{font-weight:bold}
+.btn{background:var(--accent2);color:#FFF7EA;border:1px solid var(--accent);padding:11px 20px;border-radius:6px;font-family:Verdana,sans-serif;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.4)}
+.btn:hover{background:var(--accent2b)}
+.btn.gold{background:var(--accent);color:#1B1426}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.preset{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:7px 13px;border-radius:20px;cursor:pointer;font-family:Verdana,sans-serif;font-size:.74rem;letter-spacing:.06em}
+.preset:hover{background:rgba(197,160,89,.14)}
+.saved-item{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:6px;padding:9px 12px;margin-bottom:8px;background:#0D0916;font-size:.9rem}
+.saved-item button{background:none;border:none;color:var(--bad);cursor:pointer;font-size:1rem}
+.note{font-size:.84rem;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:34px;font-style:italic}
+.pos{color:var(--good)} .neg{color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">The Bull Brew · Daily Tool № 69</div>
+  <h1>The <em>Carry</em> Verdict</h1>
+  <p class="tagline">A buyer asks you to be the bank. Polite answer: run the paper first. This judge prices carrying the note — payments, balloon, installment-sale taxes, and the default you hope never comes — against selling clean and investing the cash.</p>
+  <div class="rule"></div>
+</header>
+
+<div class="presets" id="presets"></div>
+
+<div class="grid">
+  <div class="card">
+    <h2><span class="orn">❧</span> The Sale</h2>
+    <div class="field"><label>Sale price <output id="o_price"></output></label><input type="number" id="price" value="385000" step="1000"></div>
+    <div class="field"><label>Your basis (what you have in it) <output id="o_basis"></output></label><input type="number" id="basis" value="210000" step="1000"></div>
+    <div class="field"><label>Selling costs if you sell clean <output id="o_costs"></output></label><input type="range" id="costs" min="0" max="12" step="0.25" value="6"><div class="hint">Commission, closing, concessions — the clean-sale haircut.</div></div>
+    <div class="field"><label>Capital-gains rate <output id="o_cgtax"></output></label><input type="range" id="cgtax" min="0" max="35" step="1" value="15"></div>
+    <div class="field"><label>Ordinary rate (on note interest) <output id="o_ordtax"></output></label><input type="range" id="ordtax" min="0" max="40" step="1" value="22"></div>
+    <div class="field"><label>If you took the cash, it would earn <output id="o_invret"></output></label><input type="range" id="invret" min="0" max="12" step="0.25" value="6"><div class="hint">Your honest reinvestment return — the cash path is not stuffed in a mattress.</div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="orn">❧</span> The Paper You'd Carry</h2>
+    <div class="field"><label>Buyer down payment <output id="o_down"></output></label><input type="range" id="down" min="0" max="50" step="1" value="20"><div class="hint">Skin in the game. Under 10% and the buyer can walk away whistling.</div></div>
+    <div class="field"><label>Note interest rate <output id="o_rate"></output></label><input type="range" id="rate" min="3" max="14" step="0.125" value="7.5"></div>
+    <div class="field"><label>Amortization <output id="o_amort"></output></label><input type="range" id="amort" min="5" max="30" step="1" value="30"></div>
+    <div class="field"><label>Balloon due in <output id="o_term"></output></label><input type="range" id="term" min="1" max="15" step="1" value="5"><div class="hint">The comparison horizon — both roads are judged on balloon day.</div></div>
+    <div class="field"><label>Chance the buyer defaults before the balloon <output id="o_def"></output></label><input type="range" id="def" min="0" max="60" step="1" value="8"></div>
+    <div class="field"><label>If they default, you recover <output id="o_rec"></output></label><input type="range" id="rec" min="30" max="100" step="1" value="85"><div class="hint">Share of the balance you get back after foreclosure costs and the discount the next buyer demands. Default is assumed at the term's midpoint.</div></div>
+    <div class="field"><label>Servicing &amp; hassle cost <output id="o_serv"></output></label><input type="number" id="serv" value="25" step="5"><div class="hint">Per month — a servicer, or your own evenings spent being a bank.</div></div>
+  </div>
+
+  <div class="card verdict-card">
+    <div class="seal" id="seal">—<small>verdict</small></div>
+    <div class="big-gap" id="bigGap">—</div>
+    <p class="verdict-quote" id="verdictQuote">—</p>
+    <div class="stats" id="stats"></div>
+    <div class="bar-wrap">
+      <div class="bar-label"><span>Take the cash, invested</span><span>Carry the paper (risk-adjusted)</span></div>
+      <div class="bar"><div class="cash" id="barCash"></div><div class="carry" id="barCarry"></div></div>
+      <div class="hint">Where you stand on balloon day, after tax, both roads spending the same years.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="orn">❧</span> The Itemised Ledger</h2>
+    <table class="ledger"><tbody id="ledger"></tbody></table>
+    <p class="note" style="margin-top:12px">Installment-sale treatment is the quiet prize: on the carry road the gain is taxed as principal actually arrives, not all in year one. Interest is ordinary income either way you slice it. This is arithmetic, not tax advice — your CPA gets the final word.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="orn">❧</span> Note-Rate Sensitivity</h2>
+    <table><thead><tr><th>Note rate</th><th>Monthly payment</th><th>Carry advantage</th></tr></thead><tbody id="sensBody"></tbody></table>
+    <p class="note" style="margin-top:10px">The highlighted row is your rate. If a polite rate loses and a firm rate wins, you have found the negotiation.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="orn">❧</span> Save This Deal</h2>
+    <div class="field"><label>Case name</label><input type="text" id="caseName" placeholder="e.g. Maple St — the Johnsons' offer"></div>
+    <div class="btnrow">
+      <button class="btn gold" id="saveBtn">Save case</button>
+      <button class="btn" id="copyBtn">Copy summary</button>
+    </div>
+    <div id="savedList" style="margin-top:16px"></div>
+    <p class="note">Cases live only in this browser (localStorage). Nothing leaves the device.</p>
+  </div>
+</div>
+
+<footer>The Carry Verdict · A Bull Brew daily tool · The bank has a lobby and a legal department. You have a kitchen table. Price accordingly.</footer>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const money=n=>{const s=n<0?"-$":"$";return s+Math.abs(Math.round(n)).toLocaleString("en-US")};
+const pct=(n,d)=> (d||"%") && n.toFixed(2).replace(/\.?0+$/,"")+"%";
+const IDS=["price","basis","costs","cgtax","ordtax","invret","down","rate","amort","term","def","rec","serv"];
+function read(){
+  const v={}; IDS.forEach(id=>v[id]=parseFloat($(id).value)||0); return v;
+}
+function pmt(principal,annualRate,years){
+  const r=annualRate/100/12, n=years*12;
+  if(r===0) return principal/n;
+  return principal*r/(1-Math.pow(1+r,-n));
+}
+function balance(principal,annualRate,amortYears,monthsPaid){
+  const r=annualRate/100/12;
+  if(r===0) return Math.max(0,principal-(principal/(amortYears*12))*monthsPaid);
+  const p=pmt(principal,annualRate,amortYears);
+  return principal*Math.pow(1+r,monthsPaid)-p*((Math.pow(1+r,monthsPaid)-1)/r);
+}
+function fv(monthly,annualRate,months){ // future value of a monthly stream reinvested
+  const r=annualRate/100/12;
+  if(r===0) return monthly*months;
+  return monthly*((Math.pow(1+r,months)-1)/r);
+}
+function grow(amount,annualRate,months){ return amount*Math.pow(1+annualRate/100/12,months); }
+
+function compute(v,rateOverride){
+  const rate = rateOverride!==undefined? rateOverride : v.rate;
+  const months = v.term*12;
+  const sellCosts = v.price*v.costs/100;
+  const gainClean = Math.max(0, v.price - sellCosts - v.basis);
+  const taxClean = gainClean*v.cgtax/100;
+  const cashNow = v.price - sellCosts - taxClean;
+  const cashFV = grow(cashNow, v.invret, months);
+
+  const downAmt = v.price*v.down/100;
+  const loan = v.price - downAmt;
+  const pay = pmt(loan, rate, v.amort);
+  const balEnd = balance(loan, rate, v.amort, months);
+  const grossProfitRatio = v.price>0 ? Math.max(0,(v.price-v.basis))/v.price : 0;
+
+  // Full-performance carry path, after tax, everything reinvested to balloon day.
+  // Each month: payment splits into interest (ordinary tax) and principal (gain portion taxed at CG rate).
+  let streamFV=0;
+  const rI=v.invret/100/12;
+  for(let m=1;m<=months;m++){
+    const balPrev=balance(loan,rate,v.amort,m-1);
+    const interest=balPrev*(rate/100/12);
+    const principal=Math.min(pay-interest, balPrev);
+    const afterTax = pay - interest*v.ordtax/100 - principal*grossProfitRatio*v.cgtax/100 - v.serv;
+    streamFV += afterTax*Math.pow(1+rI, months-m);
+  }
+  const downGainTax = downAmt*grossProfitRatio*v.cgtax/100;
+  const downFV = grow(downAmt-downGainTax, v.invret, months);
+  const balloonGainTax = balEnd*grossProfitRatio*v.cgtax/100;
+  const carryFullFV = downFV + streamFV + (balEnd - balloonGainTax);
+
+  // Default path: default at midpoint, payments stop, recovery on the balance then, reinvested.
+  const mid=Math.max(1,Math.round(months/2));
+  let defStreamFV=0;
+  for(let m=1;m<=mid;m++){
+    const balPrev=balance(loan,rate,v.amort,m-1);
+    const interest=balPrev*(rate/100/12);
+    const principal=Math.min(pay-interest, balPrev);
+    const afterTax = pay - interest*v.ordtax/100 - principal*grossProfitRatio*v.cgtax/100 - v.serv;
+    defStreamFV += afterTax*Math.pow(1+rI, months-m);
+  }
+  const balMid=balance(loan,rate,v.amort,mid);
+  const recovery=grow(balMid*v.rec/100 - (balMid*v.rec/100)*grossProfitRatio*v.cgtax/100, v.invret, months-mid);
+  const carryDefFV = downFV + defStreamFV + recovery;
+
+  const pDef=v.def/100;
+  const carryFV=(1-pDef)*carryFullFV + pDef*carryDefFV;
+  const riskDrag=carryFullFV-carryFV;
+  const totalInterest=pay*months-(loan-balEnd);
+  return {sellCosts,gainClean,taxClean,cashNow,cashFV,downAmt,loan,pay,balEnd,carryFullFV,carryDefFV,carryFV,riskDrag,totalInterest,advantage:carryFV-cashFV};
+}
+
+function breakevenRate(v){
+  let lo=0, hi=30;
+  if(compute(v,hi).advantage<0) return null;
+  if(compute(v,lo).advantage>0) return 0;
+  for(let i=0;i<60;i++){ const mid=(lo+hi)/2; if(compute(v,mid).advantage>0) hi=mid; else lo=mid; }
+  return (lo+hi)/2;
+}
+
+function render(){
+  const v=read();
+  IDS.forEach(id=>{
+    const o=$("o_"+id); if(!o) return;
+    const val=v[id];
+    if(id==="price"||id==="basis") o.textContent=money(val);
+    else if(id==="serv") o.textContent=money(val)+"/mo";
+    else if(id==="amort") o.textContent=val+" yr";
+    else if(id==="term") o.textContent=val+" yr";
+    else o.textContent=val+"%";
+  });
+  const r=compute(v);
+  const be=breakevenRate(v);
+  let seal,quote;
+  if(v.down<10 || v.def>=25){ seal="THIN SKIN"; quote="The math may smile, but this buyer has too little to lose. Under 10% down — or default odds this high — a polite no beats an expensive education. Get more down, a co-signer, or take the cash."; }
+  else if(r.advantage>10000){ seal="CARRY IT"; quote="The paper pays. After tax, after the default risk is priced in, being the bank beats being the seller — provided the deed of trust is recorded and the servicing is real."; }
+  else if(r.advantage<-10000){ seal="TAKE THE CASH"; quote="Cash now, invested plainly, beats this note. A below-market rate is a gift to the buyer dressed up as income. Renegotiate the rate or sell clean."; }
+  else { seal="CLOSE CALL"; quote="The two roads end within pocket change of each other. Decide on the buyer, not the spreadsheet: steady income and real roots carry paper; a story does not."; }
+  $("seal").innerHTML=seal+"<small>verdict</small>";
+  $("bigGap").innerHTML=money(Math.abs(r.advantage))+"<small>"+(r.advantage>=0?"carry advantage on balloon day, risk-adjusted":"cash advantage on balloon day")+"</small>";
+  $("verdictQuote").textContent="\u201C"+quote+"\u201D";
+  const stats=[
+    [money(r.pay)+"/mo","Buyer payment to you"],
+    [money(r.balEnd),"Balloon at year "+v.term],
+    [money(r.cashFV),"Cash road, balloon day"],
+    [money(r.carryFV),"Carry road, risk-adj."],
+    [money(r.totalInterest),"Interest you'd earn"],
+    [be===null?"—":be.toFixed(2)+"%","Break-even note rate"]
+  ];
+  $("stats").innerHTML=stats.map(s=>'<div class="stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join("");
+  const tot=Math.max(1,r.cashFV+r.carryFV);
+  $("barCash").style.width=(r.cashFV/tot*100)+"%";
+  $("barCarry").style.width=(r.carryFV/tot*100)+"%";
+  const rows=[
+    ["Clean sale price",money(v.price)],
+    ["Less selling costs",money(-r.sellCosts)],
+    ["Less tax on the full gain, year one",money(-r.taxClean)],
+    ["Cash in hand if you sell clean",money(r.cashNow)],
+    ["That cash, invested to balloon day",money(r.cashFV)],
+    ["Down payment received",money(r.downAmt)],
+    ["Note you'd carry",money(r.loan)],
+    ["Payments over the term",money(r.pay*v.term*12)],
+    ["Balloon payoff",money(r.balEnd)],
+    ["Expected default drag",money(-r.riskDrag)],
+    ["Carry road, after tax & risk",money(r.carryFV)]
+  ];
+  $("ledger").innerHTML=rows.map(x=>"<tr><td>"+x[0]+"</td><td>"+x[1]+"</td></tr>").join("");
+  let sh="";
+  for(let d=-2;d<=2.001;d+=0.5){
+    const rr=v.rate+d; if(rr<=0) continue;
+    const c=compute(v,rr);
+    sh+="<tr"+(Math.abs(d)<0.01?' class="hl"':"")+"><td>"+rr.toFixed(2)+"%</td><td>"+money(c.pay)+"</td><td class='"+(c.advantage>=0?"pos":"neg")+"'>"+money(c.advantage)+"</td></tr>";
+  }
+  $("sensBody").innerHTML=sh;
+  return {v,r,seal,be};
+}
+
+const PRESETS={
+  "Classic Carry":{price:385000,basis:210000,costs:6,cgtax:15,ordtax:22,invret:6,down:20,rate:7.5,amort:30,term:5,def:8,rec:85,serv:25},
+  "Thin Down, Big Story":{price:340000,basis:180000,costs:6,cgtax:15,ordtax:22,invret:6,down:5,rate:8.5,amort:30,term:5,def:28,rec:75,serv:25},
+  "Strong Buyer, Land Sale":{price:150000,basis:60000,costs:4,cgtax:15,ordtax:24,invret:5,down:30,rate:8,amort:20,term:7,def:5,rec:90,serv:15},
+  "Polite Rate, Pricey House":{price:625000,basis:410000,costs:6,cgtax:20,ordtax:24,invret:6.5,down:25,rate:5.5,amort:30,term:5,def:6,rec:88,serv:35}
+};
+const presetWrap=$("presets");
+Object.keys(PRESETS).forEach(name=>{
+  const b=document.createElement("button"); b.className="preset"; b.textContent=name;
+  b.onclick=()=>{ const p=PRESETS[name]; IDS.forEach(id=>{ if(p[id]!==undefined) $(id).value=p[id]; }); render(); };
+  presetWrap.appendChild(b);
+});
+
+IDS.forEach(id=>{ $(id).addEventListener("input",render); $(id).addEventListener("change",render); });
+
+const KEY="carry-verdict-cases";
+function loadCases(){ try{ return JSON.parse(localStorage.getItem(KEY))||[] }catch(e){ return [] } }
+function drawSaved(){
+  const list=loadCases();
+  $("savedList").innerHTML=list.map((c,i)=>'<div class="saved-item"><span><b>'+c.name.replace(/</g,"&lt;")+'</b> — '+c.seal+', '+money(c.advantage)+'</span><button data-i="'+i+'" title="Delete">✕</button></div>').join("");
+  $("savedList").querySelectorAll("button").forEach(b=>b.onclick=()=>{ const l=loadCases(); l.splice(+b.dataset.i,1); localStorage.setItem(KEY,JSON.stringify(l)); drawSaved(); });
+}
+$("saveBtn").onclick=()=>{
+  const {v,r,seal}=render();
+  const name=$("caseName").value.trim()||("Case "+(loadCases().length+1));
+  const l=loadCases(); l.push({name,seal,advantage:r.advantage,inputs:v}); localStorage.setItem(KEY,JSON.stringify(l));
+  $("caseName").value=""; drawSaved();
+};
+$("copyBtn").onclick=()=>{
+  const {v,r,seal,be}=render();
+  const txt="THE CARRY VERDICT — "+seal+"\nPrice "+money(v.price)+" · Down "+v.down+"% ("+money(r.downAmt)+") · Note "+money(r.loan)+" at "+v.rate+"%, "+v.amort+"-yr amort, balloon yr "+v.term+"\nPayment "+money(r.pay)+"/mo · Balloon "+money(r.balEnd)+"\nCash road on balloon day: "+money(r.cashFV)+" · Carry road (after tax, risk-adj.): "+money(r.carryFV)+"\nAdvantage: "+money(r.advantage)+" · Break-even note rate: "+(be===null?"none up to 30%":be.toFixed(2)+"%");
+  if(navigator.clipboard) navigator.clipboard.writeText(txt);
+  $("copyBtn").textContent="Copied"; setTimeout(()=>$("copyBtn").textContent="Copy summary",1400);
+};
+render(); drawSaved();
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+</script>
+</body>
+</html>
